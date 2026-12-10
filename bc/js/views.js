@@ -61,6 +61,7 @@ var Views = (function () {
   }
 
   function arrange() {
+    if (typeof SITE === 'undefined') return;   // app.js has not run yet (fonts or a resize came first)
     var cfg = SITE.cfg, b = document.body;
     if (!cfg) return;
     var p = position(cfg);
@@ -155,6 +156,7 @@ var Views = (function () {
     });
     document.body.dataset.view = current;
     menu(cfg, list, MENU[mode(cfg)]);
+    if (typeof MapScenes !== 'undefined') MapScenes.view(current, list.indexOf(current) * 360 / Math.max(1, list.length));
     openCards();
     arrange();
   }

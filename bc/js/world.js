@@ -7,7 +7,9 @@ var WorldMap = (function () {
     routes: [], hub: null,
     mouse: { x: -9999, y: -9999, on: false },
     start: 0, introDur: 0, hoverId: 0, spacing: 10,
-    selectId: 0
+    selectId: 0,
+    glow: {},
+    cam: { z: 1, x: 0, y: 0 }
   };
 
   var GRID = null;
@@ -614,6 +616,11 @@ var WorldMap = (function () {
 
     ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     ctx.clearRect(0, 0, S.w, S.h);
+    if (typeof MapScenes !== 'undefined') {
+      S.cam = MapScenes.camera(S.w, S.h, S.hub, S.cfg, still, S.cityList);
+      ctx.translate(S.w / 2 - S.cam.x * S.cam.z, S.h / 2 - S.cam.y * S.cam.z);
+      ctx.scale(S.cam.z, S.cam.z);
+    }
 
     var mx = S.mouse.x, my = S.mouse.y, mOn = S.mouse.on && m.mouse !== 'none';
     var R = m.mouse_radius, introDone = !S.introDur || now - S.start > S.introDur * 1.8;
@@ -646,7 +653,7 @@ var WorldMap = (function () {
     }
 
     S.hoverId = 0;
-    if (mOn && m.hover_country) {
+    if (S.mouse.on && m.hover_country) {      // works also with the pointer effect "none"
       var best = S.spacing * 1.6;
       for (i = 0; i < S.pts.length; i++) {
         var hp = S.pts[i], hd = Math.hypot(hp.x - mx, hp.y - my);
@@ -676,7 +683,7 @@ var WorldMap = (function () {
       }
     }
 
-    var size = m.dot_size;
+    var size = m.dot_size / Math.pow(S.cam.z, 0.6);   // zoomed in, dots grow only a little
     var batch = function (filter, color, alpha, s) {
       ctx.fillStyle = rgba(color, alpha);
       ctx.beginPath();
@@ -689,24 +696,30 @@ var WorldMap = (function () {
       }
       ctx.fill();
     };
-    var lit = function (d) { return d.id === S.hoverId || d.id === S.selectId; };
     var ccm = S.ccMap;   // own color per country (null = off)
     if (ccm) {
       var seen = {};
       Object.keys(ccm).forEach(function (id) { seen[ccm[id]] = 1; });
       Object.keys(seen).forEach(function (hex) {
-        var own = function (d) { return ccm[d.id] === hex && !lit(d); };
+        var own = function (d) { return ccm[d.id] === hex; };
         batch(function (d) { return d.kind === 0 && own(d); }, hex, m.dot_opacity * 0.75, size);
         batch(function (d) { return d.kind === 1 && own(d); }, hex, m.dot_opacity, size);
         batch(function (d) { return d.kind === 2 && own(d); }, hex, m.borders ? m.border_opacity : m.dot_opacity, size * (m.borders ? 1.15 : 1));
       });
     }
-    var plain = function (d) { return !lit(d) && !(ccm && ccm[d.id]); };
+    var plain = function (d) { return !(ccm && ccm[d.id]); };
     batch(function (d) { return d.kind === 0 && plain(d); }, dotC, m.dot_opacity * 0.75, size);
     batch(function (d) { return d.kind === 1 && plain(d); }, dotC, m.dot_opacity, size);
     if (m.borders) batch(function (d) { return d.kind === 2 && plain(d); }, borderC, m.border_opacity, size * 1.15);
     else batch(function (d) { return d.kind === 2 && plain(d); }, dotC, m.dot_opacity, size);
-    if (S.hoverId || S.selectId) batch(lit, hoverC, 1, size * 1.45);
+    [S.hoverId, S.selectId].forEach(function (id) { if (id && !S.glow[id]) S.glow[id] = 0.001; });
+    Object.keys(S.glow).forEach(function (key) {
+      var id = Number(key), on = id === S.hoverId || id === S.selectId, a = S.glow[key];
+      a = still ? (on ? 1 : 0) : a + ((on ? 1 : 0) - a) * 0.16;
+      if (a < 0.02 && !on) { delete S.glow[key]; return; }
+      S.glow[key] = a;
+      batch(function (d) { return d.id === id; }, hoverC, a / BOOST, size * (1 + 0.25 * a));
+    });
 
     if (mOn && m.mouse === 'grab' && m.grab_lines > 0) {
       var near = [];
@@ -722,6 +735,14 @@ var WorldMap = (function () {
 
     if (introDone) { drawHeat(ctx, t, surf, S.col); drawLive(ctx, t, surf, S.col); }
 
+    if (S.hub && introDone && typeof MapScenes !== 'undefined') {
+      MapScenes.draw(ctx, {
+        w: S.w, h: S.h, z: S.cam.z, hub: S.hub, routes: S.routes, cities: [S.hub].concat(S.cityList), points: S.pts,
+        onRoute: onRoute, rgba: rgba, cfg: S.cfg, still: still,
+        col: { sweep: S.col.names, line: S.col.routes }
+      });
+    }
+
     if (S.hub && introDone) {
       if (m.routes.enable) drawRoutes(ctx, t, S.col.routes, still);
       drawCities(ctx, t, S.col.names, still);
@@ -732,6 +753,7 @@ var WorldMap = (function () {
       ctx.font = '600 11px ' + S.font;
       var tw = ctx.measureText(label.toUpperCase()).width;
       var lx = Math.min(mx + 16, S.w - tw - 22), ly = my - 18;
+      if (S.cam.z > 1.01) lx = mx + 16;   // zoomed: the map edge is not the box edge
       ctx.fillStyle = rgba(pal.surface, 0.85);
       ctx.strokeStyle = rgba(S.col.label, 0.45);
       ctx.beginPath(); ctx.rect(lx - 8, ly - 13, tw + 16, 22); ctx.fill(); ctx.stroke();
@@ -857,18 +879,20 @@ var WorldMap = (function () {
   }
 
   function label(ctx, text, x, y, color, alpha, size, mode) {
-    size = size || 10;
+    var z = S.cam.z;                 // names keep their size when the map is zoomed
+    size = (size || 10) / z;
     ctx.font = '600 ' + size + 'px ' + S.font;
     text = mode === 'normal' ? String(text) : String(text).toUpperCase();
     var w = ctx.measureText(text).width, h = size;
-    var spots = [[x + 9, y - 7], [x - 9 - w, y - 7], [x + 9, y + 14], [x - 9 - w, y + 14]];
+    var dx = 9 / z, up = 7 / z, down = 14 / z;
+    var spots = [[x + dx, y - up], [x - dx - w, y - up], [x + dx, y + down], [x - dx - w, y + down]];
     for (var i = 0; i < spots.length; i++) {
       var lx = spots[i][0], ly = spots[i][1];
       var hit = S.labels.some(function (b) { return lx < b.x + b.w + 4 && lx + w + 4 > b.x && ly - h < b.y && ly > b.y - b.h - 2; });
-      if (hit || lx < 2 || lx + w > S.w - 2) continue;
+      if (hit || (z < 1.01 && (lx < 2 || lx + w > S.w - 2))) continue;
       S.labels.push({ x: lx, y: ly, w: w, h: h });
       if ((S.m.cities || {}).halo) {
-        ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 3.5;
+        ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 3.5 / z;
         ctx.strokeStyle = rgba(activePalette(S.cfg).background, Math.min(0.85, alpha));
         ctx.strokeText(text, lx, ly); ctx.restore();
       }
@@ -898,7 +922,8 @@ var WorldMap = (function () {
 
   function local(x, y) {
     var r = S.box ? S.box.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
-    return { x: x - r.left, y: y - r.top, inside: x >= r.left && x <= r.left + r.width && y >= r.top && y <= r.top + r.height };
+    var c = S.cam;
+    return { x: (x - r.left - S.w / 2) / c.z + (c.z === 1 ? S.w / 2 : c.x), y: (y - r.top - S.h / 2) / c.z + (c.z === 1 ? S.h / 2 : c.y), inside: x >= r.left && x <= r.left + r.width && y >= r.top && y <= r.top + r.height };
   }
   function onMove(ev) {
     var p = local(ev.clientX, ev.clientY);

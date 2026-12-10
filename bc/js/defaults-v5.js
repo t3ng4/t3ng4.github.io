@@ -13,6 +13,14 @@
     ]
   };
 
+  DEFAULT_CONFIG.map.scenes = {
+    sweep: true,              // radar beam from the hub to the bearing of the view
+    react: true,              // one reaction per view (routes, rings, alerts, zoom ...)
+    strength: 1,              // how visible both are (0.2 faint ... 1.6 strong)
+    zoom: 2,                  // zoom onto the hub on the contact view
+    focus: 'London, New York, Los Angeles'   // cities SYSTEM 360° turns to (names as in the route list)
+  };
+
   var t = DEFAULT_CONFIG.theme;
   t.custom_fonts = [];        // { name, src }: src = data: URL (upload), file in assets/, or empty = installed font
   t.font_brand = 'Same as text';
