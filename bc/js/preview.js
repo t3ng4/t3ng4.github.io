@@ -29,6 +29,7 @@ var CountryPreview = (function () {
     return {
       provisional: doc.provisional !== false,
       model: doc.model && typeof doc.model === 'object' ? doc.model : {},
+      topic: doc.dimension && typeof doc.dimension === 'object' ? doc.dimension : {},
       as_of: /^\d{4}-\d{2}-\d{2}/.test(doc.as_of || '') ? doc.as_of.slice(0, 10) : '',
       countries: countries,
       count: Object.keys(countries).length
@@ -216,6 +217,8 @@ var CountryPreview = (function () {
     title.id = 'gp-title';
 
     var rows = el('dl', 'gp-rows');
+    var topic = (t.topics || {})[S.data.topic.code] || S.data.topic.name;
+    if (topic) rows.append(row(t.topic, el('span', 'gp-topic', topic)));
     var cls = el('span', 'gp-class');
     if (entry && entry.valid) {
       var dot = el('span', 'gp-dot');

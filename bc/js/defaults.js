@@ -325,6 +325,8 @@ var DEFAULT_CONFIG = {
       ui: { copied: "copied", menu: "Menu", language: "Language", mode: "Switch light / dark" },
       preview: {
         eyebrow: "{name} · Country preview",
+        topic: "Topic",
+        topics: { security: "Military & Security", economy: "Economy & Wealth", politics: "Politics & Governance", population: "Population & Society", health: "Health & Diseases", food_water: "Food & Water", energy: "Energy & Resources", environment: "Environment & Climate", technology: "Technology & Science", infrastructure: "Infrastructure", global_relations: "Global Relations", human_development: "Human Development" },
         risk: "Risk class",
         trend: "Trend",
         as_of: "As of",
@@ -456,6 +458,8 @@ var DEFAULT_CONFIG = {
       ui: { copied: "kopiert", menu: "Menü", language: "Sprache", mode: "Hell / Dunkel umschalten" },
       preview: {
         eyebrow: "{name} · Länder-Vorschau",
+        topic: "Thema",
+        topics: { security: "Militär & Sicherheit", economy: "Wirtschaft & Wohlstand", politics: "Politik & Regierungsführung", population: "Bevölkerung & Gesellschaft", health: "Gesundheit & Krankheiten", food_water: "Ernährung & Wasser", energy: "Energie & Ressourcen", environment: "Umwelt & Klima", technology: "Technologie & Wissenschaft", infrastructure: "Infrastruktur", global_relations: "Internationale Beziehungen", human_development: "Menschliche Entwicklung" },
         risk: "Risikoklasse",
         trend: "Trend",
         as_of: "Stand",
