@@ -43,7 +43,8 @@ function pickLanguage(cfg) {
     try {
       var byZone = ZONE_LANG[Intl.DateTimeFormat().resolvedOptions().timeZone];
       if (byZone && list.indexOf(byZone) >= 0) return byZone;
-    } catch (e) { /* old browser without time zone support */ }
+    } catch (e) {
+    }
   }
   return list.indexOf(cfg.i18n.default) >= 0 ? cfg.i18n.default : (list[0] || 'en');
 }

@@ -169,10 +169,7 @@ body.eyebrow-dot .eyebrow::before { content: ""; flex: none; width: 6px; height:
 .muted { color: var(--muted); font-size: 15px; }
 
 .accent-text {
-  background: linear-gradient(100deg, var(--accent) 10%, var(--accent2) 60%, var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .words .w {
@@ -190,14 +187,6 @@ body.eyebrow-dot .eyebrow::before { content: ""; flex: none; width: 6px; height:
 }
 .words.go .w > span { transform: none; }
 
-.accent-text.words { background: none; }
-.accent-text.words .w > span {
-  background: linear-gradient(100deg, var(--accent) 10%, var(--accent2) 60%, var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .letters .lw { display: inline-block; white-space: nowrap; }
 .letters .l {
   display: inline-block;
@@ -207,13 +196,6 @@ body.eyebrow-dot .eyebrow::before { content: ""; flex: none; width: 6px; height:
   transition-delay: calc(var(--i, 0) * 26ms + 80ms);
 }
 .letters.go .l { transform: none; opacity: 1; }
-.accent-text.letters { background: none; }
-.accent-text.letters .l {
-  background: linear-gradient(100deg, var(--accent) 10%, var(--accent2) 60%, var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .h1-line.tanim { display: block; }
 .tanim { transition: opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 1.1s var(--ease), clip-path 1.2s var(--ease); }

@@ -4,12 +4,15 @@
 .brand-name { font-family: var(--font-brand, var(--font-sans)); }
 #app { zoom: var(--text-scale, 1); }
 
+body.compact #app { zoom: 1; }
+body.compact #app > section { zoom: calc(var(--text-scale, 1) * var(--ui, 1) * var(--shrink, 1)); }
+
 .brand-text { text-align: center; }
 
 body.compact {
-  --nav-h: 76px;
-  --foot-h: 34px;
-  --tape-h: 54px;
+  --nav-h: calc(76px * var(--ui, 1));
+  --foot-h: calc(34px * var(--ui, 1));
+  --tape-h: calc(54px * var(--ui, 1));
   --clock-h: 40px;
   --side: 0px;
   --under: 0px;
@@ -160,7 +163,7 @@ body.layout-atlas #stats.on .stats-grid, body.layout-dial #stats.on .stats-grid,
 }
 
 @media (min-width: 1100px) {
-  body.layout-atlas #services .wrap, body.layout-atlas #references .wrap, body.layout-atlas #group .wrap { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 4px 40px; align-items: start; }
+  body.layout-atlas:not(.wide) #services .wrap, body.layout-atlas:not(.wide) #references .wrap, body.layout-atlas:not(.wide) #group .wrap { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 4px 40px; align-items: start; }
   body.layout-atlas #references .note { grid-column: 1 / -1; }
 }
 
@@ -177,7 +180,7 @@ body.layout-split .stats-grid { gap: 12px 26px; }
 body.layout-split .stat-label { max-width: 14ch; }
 body.layout-split .views-tape button { padding-inline: 7px; }
 
-body.layout-dial { --col: 290px; --map-h: 56dvh; }
+body.layout-dial { --col: calc(290px * var(--ui, 1)); --map-h: 56dvh; }
 body.compact.no-clocks { --clock-h: 0px; }
 body.layout-dial .views { left: 0; width: var(--col); top: var(--nav-h); bottom: calc(var(--foot-h) + var(--under)); }
 body.layout-dial #particles-js { left: var(--col); right: var(--side); top: var(--nav-h); height: var(--stage-map); }
@@ -188,11 +191,11 @@ body.layout-dial #app { left: var(--col); right: var(--side); top: calc(var(--na
 body.layout-dial .dial { --d: min(calc(var(--col) - 20px), 66vh); }
 
 @media (min-width: 900px) {
-  body.layout-dial:not(.editing) #services .wrap, body.layout-dial:not(.editing) #references .wrap, body.layout-dial:not(.editing) #group .wrap {
+  body.layout-dial:not(.editing):not(.wide) #services .wrap, body.layout-dial:not(.editing):not(.wide) #references .wrap, body.layout-dial:not(.editing):not(.wide) #group .wrap {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0 28px; align-content: start; align-items: start; }
-  body.layout-dial:not(.editing) :is(#services, #references, #group) .section-head { grid-row: span 2; display: block; margin: 0; }
-  body.layout-dial:not(.editing) :is(#services, #references) .section-head .lead { margin-top: 8px; font-size: 13.5px; }
-  body.layout-dial:not(.editing) #references .note { grid-column: 2; }
+  body.layout-dial:not(.editing):not(.wide) :is(#services, #references, #group) .section-head { grid-row: span 2; display: block; margin: 0; }
+  body.layout-dial:not(.editing):not(.wide) :is(#services, #references) .section-head .lead { margin-top: 8px; font-size: 13.5px; }
+  body.layout-dial:not(.editing):not(.wide) #references .note { grid-column: 2; }
 }
 
 @media (min-width: 900px) {
@@ -395,7 +398,7 @@ body.layout-dial #game .lead, body.layout-dial .qr-card p { display: none; }
 body.layout-dial .qr-card { width: auto; }
 body.layout-atlas .qr-card .qr, body.layout-dial .qr-card .qr { width: 116px; height: 116px; margin-bottom: 6px; }
 body.layout-atlas .qr-card p, body.layout-dial .qr-card p { margin: 2px 0 6px; font-size: 11.5px; }
-body.layout-atlas #game .wrap, body.layout-horizon #game .wrap { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 0 32px; align-items: start; }
+body.layout-atlas:not(.wide) #game .wrap, body.layout-horizon #game .wrap { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 0 32px; align-items: start; }
 @media (max-width: 899px) {
   body.layout-atlas #game .wrap, body.layout-horizon #game .wrap { display: block; }
   body.layout-dial .game-grid { grid-template-columns: 1fr; }
@@ -419,3 +422,37 @@ body.swap-inner #app :is(.game-grid, .contact-panel) > *,
 body.swap-inner #app :is(#services, #references, #group, #game) > .wrap > :not(.game-grid) { direction: ltr; }
 
 @media (min-width: 900px) { body.mirrored.layout-split:not(.editing) .views { padding-right: 52px; } }
+
+body.compact .nav-inner > *, body.compact .footer-inner > * { zoom: var(--ui, 1); }
+body.compact .dial .v-name { font-size: calc(12px * var(--ui, 1)); }
+body.compact .dial .v-deg { font-size: calc(10.5px * var(--ui, 1)); }
+body.compact .views-rail button, body.compact .views-tape button { zoom: var(--ui, 1); }
+body.layout-rail { --rail-w: calc(190px * var(--ui, 1)); }
+
+body.compact.wide { --text-col: min(36vw, calc(630px * var(--ui, 1))); }
+body.compact.wide.layout-dial { --lead-w: var(--col); }
+body.compact.wide.layout-rail { --lead-w: var(--rail-w); }
+body.compact.wide.layout-atlas { --lead-w: 0px; }
+body.compact.wide #app { left: var(--lead-w); right: auto; width: var(--text-col); top: var(--nav-h); bottom: calc(var(--foot-h) + var(--under)); height: auto; display: flex; flex-direction: column; align-items: stretch; justify-content: safe center; gap: 20px; }
+body.compact.wide.layout-atlas #app { bottom: calc(var(--foot-h) + var(--under) + var(--tape-h)); }
+body.compact.wide #app > section { flex: 0 0 auto; }
+body.compact.wide #particles-js { left: calc(var(--lead-w) + var(--text-col)); right: var(--side); top: var(--nav-h); height: auto; bottom: calc(var(--foot-h) + var(--under) + var(--clock-h)); }
+body.compact.wide.layout-atlas #particles-js { bottom: calc(var(--foot-h) + var(--under) + var(--clock-h) + var(--tape-h)); }
+body.compact.wide .clocks { left: calc(var(--lead-w) + var(--text-col)); right: var(--side); top: auto; bottom: calc(var(--foot-h) + var(--under)); }
+body.compact.wide.layout-atlas .clocks { bottom: calc(var(--foot-h) + var(--under) + var(--tape-h)); }
+body.compact.wide.layout-atlas .views { top: auto; bottom: calc(var(--foot-h) + var(--under)); }
+body.compact.wide .game-grid { grid-template-columns: 1fr; }
+body.compact.wide .qr-card { width: auto; max-width: none; display: grid; grid-template-columns: auto 1fr; gap: 0 16px; text-align: left; align-items: center; }
+body.compact.wide .qr-card .qr { grid-row: span 3; width: 104px; height: 104px; margin: 0; }
+
+body.compact #particles-js {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent), linear-gradient(transparent, #000 32px, #000 calc(100% - 48px), transparent);
+  mask: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent), linear-gradient(transparent, #000 32px, #000 calc(100% - 48px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@media (min-width: 900px) and (max-aspect-ratio: 6/5) {
+  body.layout-dial { --map-h: calc((100vw - var(--col)) * .52); }
+  body.layout-atlas, body.layout-rail { --map-h: 48vw; }
+}

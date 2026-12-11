@@ -19,13 +19,26 @@ var Views = (function () {
     return ((cfg.layout || {}).positions || {})[mode(cfg)] || {};
   }
 
+  var BESIDE = { dial: 1, atlas: 1, rail: 1 };
+
+  function scaleScreen(on, cfg) {
+    var b = document.body, root = document.documentElement;
+    var editing = b.classList.contains('editing');
+    var phone = window.matchMedia('(max-width: 899px)').matches;
+    var upright = window.innerWidth / window.innerHeight < 1.2;
+    var ui = on && !editing && !phone ? Math.max(1, Math.min(window.innerWidth / (upright ? 1000 : 1600), window.innerHeight / (upright ? 1000 : 860), 1.9)) : 1;
+    root.style.setProperty('--ui', ui.toFixed(3));
+    b.classList.toggle('wide', !!(on && !editing && !phone && BESIDE[mode(cfg)] && window.innerWidth / window.innerHeight >= 2.05));
+  }
+
   function fitStage(on) {
     var b = document.body, root = document.documentElement, app = document.getElementById('app');
-    var key = on ? [window.innerWidth, window.innerHeight, b.dataset.layout, SITE.lang, b.classList.contains('editing'), b.classList.contains('ed-bottom')].join() : '';
+    var key = b.classList.contains('compact') ? [window.innerWidth, window.innerHeight, b.dataset.layout, SITE.lang, b.classList.contains('editing'), b.classList.contains('ed-bottom'), b.classList.contains('wide')].join() : '';
     if (key === fitted) return;
     fitted = key;
     root.style.removeProperty('--fit');
-    if (!on || !app) return;
+    root.style.removeProperty('--shrink');
+    if (!key || !app) return;
     var map = document.getElementById('particles-js');
     var sections = [].slice.call(app.children).filter(function (s) { return s.tagName === 'SECTION'; });
     var wasOn = sections.map(function (s) { return s.classList.contains('on'); });
@@ -34,17 +47,32 @@ var Views = (function () {
       b.dataset.view = id;
       sections.forEach(function (s) { s.classList.toggle('on', s.id === id || (id === 'hero' && s.id === 'stats')); });
     };
-    show('hero');
-    var m = map.getBoundingClientRect(), a = app.getBoundingClientRect();
-    if (m.height && m.bottom <= a.top + 2) {          // only where the map sits above the text
-      var zoom = parseFloat(getComputedStyle(app).zoom) || 1, need = 0;
+    var missing = function () {
+      var y = 0, x = 0;
       ids(SITE.cfg).forEach(function (id) {
         show(id);
-        need = Math.max(need, (app.scrollHeight - app.clientHeight) * zoom);
+        y = Math.max(y, app.scrollHeight - app.clientHeight);
+        x = Math.max(x, app.scrollWidth - app.clientWidth);
       });
-      var room = m.height - Math.max(150, window.innerHeight * 0.26);
+      return { y: y > 1 ? y : 0, x: x > 1 ? x : 0 };
+    };
+    var lower = function (share) {
+      root.style.removeProperty('--fit');
+      show('hero');
+      var m = map.getBoundingClientRect(), a = app.getBoundingClientRect();
+      if (!on || !m.height || m.bottom > a.top + 2) return;      // only where the map sits above the text
+      var need = missing().y, room = m.height - Math.max(150, window.innerHeight * share);
       if (need > 0 && room > 0) root.style.setProperty('--fit', Math.ceil(Math.min(need + 2, room)) + 'px');
+    };
+    lower(0.36);
+    var smallest = window.matchMedia('(max-width: 899px)').matches ? 0.86 : 0.76;
+    var shrink = 1, left = missing();
+    while ((left.y || left.x) && shrink > smallest) {
+      shrink = Math.max(smallest, shrink - 0.04);
+      root.style.setProperty('--shrink', shrink.toFixed(2));
+      left = missing();
     }
+    if (left.y) lower(0.24);
     b.dataset.view = view;
     sections.forEach(function (s, i) { s.classList.toggle('on', wasOn[i]); });
     app.scrollTop = scrolled;
@@ -56,8 +84,29 @@ var Views = (function () {
       if (!el) return;
       if (!d || (!d.x && !d.y)) { el.style.removeProperty('translate'); return; }
       var zoom = parseFloat(getComputedStyle(el).zoom) || 1;
-      el.style.setProperty('translate', ((d.x || 0) * window.innerWidth / 100 / zoom) + 'px ' + ((d.y || 0) * window.innerHeight / 100 / zoom) + 'px');
+      el.style.removeProperty('translate');
+      var x = (d.x || 0) * window.innerWidth / 100, y = (d.y || 0) * window.innerHeight / 100;
+      var r = visible(el);
+      if (r) {
+        x = Math.max(Math.min(0, -r.left), Math.min(x, Math.max(0, window.innerWidth - r.right)));
+        y = Math.max(Math.min(0, -r.top), Math.min(y, Math.max(0, window.innerHeight - r.bottom)));
+      }
+      el.style.setProperty('translate', (x / zoom) + 'px ' + (y / zoom) + 'px');
     });
+  }
+
+  function visible(el) {
+    var parts = el.id === 'app' ? el.querySelectorAll('section.on :is(h1, h2, h3, p, li, .btn, .stat, .card, .ref-card, .answer, .qr)')
+      : el.id === 'views' && el.querySelector('.dial') ? [el.querySelector('.dial')] : [el];
+    var out = null;
+    [].forEach.call(parts, function (p) {
+      var r = p.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      if (!out) out = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+      out.left = Math.min(out.left, r.left); out.top = Math.min(out.top, r.top);
+      out.right = Math.max(out.right, r.right); out.bottom = Math.max(out.bottom, r.bottom);
+    });
+    return out;
   }
 
   function arrange() {
@@ -69,6 +118,7 @@ var Views = (function () {
     var boxes = ['views', 'particles-js', 'clocks', 'app'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var PROPS = ['left', 'top', 'right', 'bottom', 'width', 'height'];
     boxes.forEach(function (el) { PROPS.forEach(function (x) { el.style.removeProperty(x); }); el.style.removeProperty('translate'); });
+    scaleScreen(b.classList.contains('compact'), cfg);
     fitStage(on);
     b.classList.toggle('mirrored', !!(on && p.mirror));
     b.classList.toggle('flipped', !!(on && p.flip));
@@ -193,7 +243,8 @@ var Views = (function () {
       var time = '';
       try {
         time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: c.tz }).format(new Date());
-      } catch (e) { /* unknown time zone name: show the city without a time */ }
+      } catch (e) {
+      }
       return '<button type="button" class="clock' + (i === 0 ? ' hub' : '') + '" data-iso="' + esc(c.iso) + '">' +
         '<span class="clock-city">' + esc(c.name) + '</span><span class="clock-time">' + esc(time) + '</span></button>';
     }).join('');

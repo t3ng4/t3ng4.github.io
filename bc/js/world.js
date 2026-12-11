@@ -51,16 +51,18 @@ var WorldMap = (function () {
 
   function layout() {
     var D = WORLD_DATA, m = S.m;
-    var mapW = (document.body.classList.contains('compact')
-      ? Math.min(S.w, S.h * 360 / (D.rows * D.res))
-      : Math.max(S.w, S.h * 1.5)) * m.scale;
+    var fit = document.body.classList.contains('compact');
+    var ratio = 360 / (D.rows * D.res), edge = fit ? 12 : 0;          // width : height of the world, free rim
+    var most = fit ? Math.min(S.w - 2 * edge, (S.h - 2 * edge) * ratio) : 0;
+    var mapW = fit ? Math.min(most * m.scale, most) : Math.max(S.w, S.h * 1.5) * m.scale;
     var degPx = mapW / 360;
     var mapH = (D.rows * D.res) * degPx;
-    return {
-      degPx: degPx,
-      x0: S.w * (0.5 + m.offset_x) - mapW / 2,
-      y0: S.h * (0.5 + m.offset_y) - mapH / 2
-    };
+    var x0 = S.w * (0.5 + m.offset_x) - mapW / 2, y0 = S.h * (0.5 + m.offset_y) - mapH / 2;
+    if (fit) {                  // the offsets move the map only within the free room of its box
+      x0 = Math.max(edge, Math.min(x0, S.w - edge - mapW));
+      y0 = Math.max(edge, Math.min(y0, S.h - edge - mapH));
+    }
+    return { degPx: degPx, x0: x0, y0: y0 };
   }
 
   function project(L, lon, lat) {
@@ -625,7 +627,7 @@ var WorldMap = (function () {
     var mx = S.mouse.x, my = S.mouse.y, mOn = S.mouse.on && m.mouse !== 'none';
     var R = m.mouse_radius, introDone = !S.introDur || now - S.start > S.introDur * 1.8;
 
-    if (surf) drawSurface(ctx, now, S.col, introDone, mOn, mx, my);
+    if (surf) drawSurface(ctx, now, S.col, introDone, S.mouse.on, mx, my);
     if (!surf) {
     for (var i = 0; i < S.pts.length; i++) {
       var p = S.pts[i], x = p.hx, y = p.hy;

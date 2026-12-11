@@ -957,6 +957,38 @@ var MAP_PRESETS = {
   }
 };
 
+(function () {
+  function plain(look) {
+    return Object.assign({
+      scale: 1, offset_x: 0, offset_y: 0, borders: false, links: "none", drift: 0,
+      mouse: "none", grab_lines: 0, mouse_links: 0, intro: "fade", intro_duration: 1.2
+    }, look);
+  }
+  var one = function (dark, light) {
+    var set = function (c) { return { dots: c, fill: c, borders: c, coast: c, hover: "@accent" }; };
+    return { colors: set(dark), colors_light: set(light) };
+  };
+  var blue = one("#8fb0e8", "#4f6fa8"), grey = one("#a9b2c3", "#7d8798");
+  var dots = function (look) { return plain(Object.assign({ style: "dots", hex: false }, blue, look)); };
+  var surface = function (look, tone) {
+    return plain(Object.assign({ style: "surface",
+      surface: Object.assign({ mode: "fill", shade: "flat", fill_opacity: 0.2, border_width: 0, coast_width: 0, hover_opacity: 0.6, hover_border: 1.2, hover_glow: 0 }, look) }, tone || blue));
+  };
+  Object.assign(MAP_PRESETS, {
+    "Plain: Dots": dots({ density: 1.5, dot_size: 1.2, dot_opacity: 0.55 }),
+    "Plain: Fine dots": dots({ density: 1, dot_size: 0.8, dot_opacity: 0.8 }),
+    "Plain: Large dots": dots({ density: 3, dot_size: 2.4, dot_opacity: 0.55 }),
+    "Plain: Grey dots": dots({ density: 1.5, dot_size: 1.2, dot_opacity: 0.7, colors: grey.colors, colors_light: grey.colors_light }),
+    "Plain: Surface flat": surface({}),
+    "Plain: Surface borders": surface({ border_width: 0.6, border_opacity: 0.45 }),
+    "Plain: Surface grey": surface({ border_width: 0.6, border_opacity: 0.5 }, grey),
+    "Plain: Outlines": surface({ mode: "outline", border_width: 0.5, border_opacity: 0.45, coast_width: 0.9, coast_opacity: 0.8 }),
+    "Plain: Coastline": surface({ mode: "outline", coast_width: 1, coast_opacity: 0.85 }),
+    "Plain: Squares": surface({ mode: "tiles", tile: 2, tile_gap: 0.25, tile_shape: "square", fill_opacity: 0.3 }),
+    "Plain: Round dots": surface({ mode: "tiles", tile: 3, tile_gap: 0.35, tile_shape: "round", fill_opacity: 0.45 })
+  });
+})();
+
 var SKYLINE_PRESETS = {
   "Night lights": {},
   "Blueprint": {
