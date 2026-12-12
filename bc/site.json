@@ -1,0 +1,1763 @@
+{
+  "meta": {
+    "editor": {
+      "enabled": true,
+      "button": true
+    },
+    "favicon": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-20%20-45%20260%20216%22%3E%3Crect%20x%3D%22-20%22%20y%3D%22-45%22%20width%3D%22260%22%20height%3D%22216%22%20rx%3D%2218%22%20fill%3D%22%23cdd6e5%22%2F%3E%3Cg%20fill%3D%22%23b6402b%22%3E%3Cpath%20d%3D%22M25%2013c0-5-2-7-8-7h-5V0h39v49c10-9%2021-14%2035-14%2025%200%2043%2018%2043%2043%200%2028-20%2048-48%2048-15%200-25-5-34-14l-5%2012H25V13zm26%2047v43c7%209%2016%2014%2027%2014%2018%200%2029-15%2029-39%200-22-10-35-27-35-12%200-22%206-29%2017z%22%2F%3E%3Cpath%20d%3D%22M183%2039c-12-5-24-7-37-4-23%205-37%2024-37%2047%200%2026%2018%2042%2043%2042%2018%200%2031-8%2041-22l-5-4c-8%2010-17%2015-28%2015-17%200-27-13-27-34%200-23%2010-37%2026-37%208%200%2013%203%2017%2010%204%207%207%2010%2013%2010%207%200%2012-5%2012-12%200-6-6-11-18-15z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+  },
+  "i18n": {
+    "languages": [
+      "de",
+      "en"
+    ],
+    "default": "de",
+    "auto_detect": false,
+    "switcher": true
+  },
+  "theme": {
+    "preset": "Navy · Coral",
+    "background": "#1a253c",
+    "surface": "#1c263c",
+    "text": "#f4f6fb",
+    "muted": "#a3adc2",
+    "accent": "#ff8f7a",
+    "accent2": "#ffd0c6",
+    "border": "#2c3955",
+    "light": {
+      "background": "#cdd6e5",
+      "surface": "#e0e8f5",
+      "text": "#080d16",
+      "muted": "#46526a",
+      "accent": "#b6402b",
+      "accent2": "#0d3682",
+      "border": "#bfc8d8"
+    },
+    "default_mode": "light",
+    "mode_toggle": true,
+    "font_sans": "System",
+    "font_display": "System serif",
+    "font_mono": "System mono",
+    "radius": 4,
+    "max_width": 1440,
+    "density": "normal",
+    "custom_fonts": [],
+    "font_brand": "Same as text",
+    "text_scale": 1,
+    "heading_scale": 1,
+    "heading_weight": 500,
+    "heading_tracking": -0.02
+  },
+  "effects": {
+    "grid": true,
+    "grid_opacity": 0.035,
+    "top_glow": true,
+    "top_glow_strength": 0.3,
+    "cursor_glow": false,
+    "cursor_glow_size": 560,
+    "overlay": "noise",
+    "overlay_opacity": 0.12,
+    "title_anim": "decode",
+    "title_anim_sections": {
+      "hero": "as above",
+      "services": "as above",
+      "approach": "as above",
+      "process": "as above",
+      "group": "as above",
+      "references": "as above",
+      "game": "as above",
+      "contact": "as above"
+    },
+    "title_anim_scope": "hero",
+    "eyebrow_style": "line",
+    "reveal": true,
+    "card_spotlight": true,
+    "card_tilt": true,
+    "count_up": true,
+    "nav_hover": "underline",
+    "nav_scrollspy": true,
+    "background": "map",
+    "ambient": true,
+    "ambient_opacity": 0,
+    "particles_scope": "hero",
+    "particles_opacity": 1,
+    "particles_follow_accent": true,
+    "colors": {
+      "dots": "",
+      "lines": "",
+      "sparks": ""
+    },
+    "light_boost": 2.8,
+    "hero_image": "",
+    "hero_image_opacity": 0.22,
+    "hero_scrim": 0.8
+  },
+  "map": {
+    "density": 1,
+    "hex": true,
+    "style": "dots",
+    "surface": {
+      "mode": "fill",
+      "fill_opacity": 0.35,
+      "shade": "varied",
+      "shade_depth": 0.45,
+      "border_width": 0.8,
+      "border_opacity": 0.7,
+      "coast_width": 1,
+      "coast_opacity": 0.9,
+      "tile": 2,
+      "tile_gap": 0.2,
+      "tile_shape": "square",
+      "ocean_opacity": 0,
+      "graticule": false,
+      "graticule_step": 30,
+      "graticule_opacity": 0.12,
+      "graticule_width": 0.6,
+      "reached_opacity": 0,
+      "hover_opacity": 0.55,
+      "hover_border": 1.6,
+      "hover_glow": 0,
+      "hover_fade": 0.18
+    },
+    "scale": 1.05,
+    "offset_x": 0,
+    "offset_y": 0,
+    "dot_size": 1.15,
+    "dot_opacity": 0.5,
+    "borders": true,
+    "border_opacity": 0.4,
+    "links": "constellation",
+    "link_share": 0.3,
+    "link_distance": 2.15,
+    "link_opacity": 0.1,
+    "link_width": 0.6,
+    "drift": 2.5,
+    "drift_speed": 0.55,
+    "intro": "assemble",
+    "intro_duration": 3.5,
+    "country_colors": {
+      "enable": false,
+      "mode": "palette",
+      "palette": "Earth",
+      "list": []
+    },
+    "heat": {
+      "enable": false,
+      "mode": "list",
+      "list": [],
+      "random_count": 6,
+      "speed": 0.6,
+      "strength": 0.7,
+      "spread": 0.6,
+      "colors": "single"
+    },
+    "live": {
+      "wave": false,
+      "wave_trigger": "auto",
+      "wave_speed": 0.35,
+      "wave_width": 70,
+      "wave_strength": 0.8,
+      "wave_gap": 2,
+      "scan": false,
+      "scan_speed": 0.18,
+      "scan_width": 80,
+      "scan_strength": 0.6,
+      "scan_axis": "vertical"
+    },
+    "mouse": "none",
+    "mouse_radius": 80,
+    "mouse_strength": 0.6,
+    "grab_lines": 2,
+    "mouse_links": 0.15,
+    "hover_country": true,
+    "country_label": true,
+    "follow_accent": true,
+    "dot_color": "#c8a96e",
+    "border_color": "#e9d6ab",
+    "route_color": "#e9d6ab",
+    "colors": {
+      "heat": "",
+      "wave": "",
+      "scan": "",
+      "dots": "",
+      "fill": "",
+      "coast": "",
+      "ocean": "",
+      "graticule": "",
+      "reached": "",
+      "links": "",
+      "borders": "@accent",
+      "hover": "@text",
+      "country_label": "",
+      "routes": "",
+      "sparks": "",
+      "hub": "",
+      "city_names": "@text",
+      "city_dots": ""
+    },
+    "colors_light": {
+      "wave": "",
+      "scan": "",
+      "dots": "@accent2",
+      "borders": "@accent2",
+      "routes": "",
+      "sparks": "",
+      "city_names": "#a8341f",
+      "city_dots": "#a8341f",
+      "fill": "",
+      "hover": "@accent"
+    },
+    "routes": {
+      "enable": true,
+      "draw_in": false,
+      "draw_time": 1.6,
+      "draw_stagger": 0.35,
+      "draw_loop": 0,
+      "hub": {
+        "name": "Düsseldorf",
+        "lat": 51.23,
+        "lon": 6.78
+      },
+      "list": [
+        {
+          "name": "London",
+          "lat": 51.51,
+          "lon": -0.13
+        },
+        {
+          "name": "New York",
+          "lat": 40.71,
+          "lon": -74.01
+        },
+        {
+          "name": "Los Angeles",
+          "lat": 34.05,
+          "lon": -118.24
+        },
+        {
+          "name": "Dubai",
+          "lat": 25.2,
+          "lon": 55.27
+        },
+        {
+          "name": "Cape Cross",
+          "lat": -21.77,
+          "lon": 13.95
+        },
+        {
+          "name": "Singapore",
+          "lat": 1.35,
+          "lon": 103.82
+        }
+      ],
+      "speed": 0.21,
+      "sparks": true,
+      "opacity": 0.5,
+      "arc_height": 0.28,
+      "direction": "out",
+      "spark_len": 14,
+      "spark_size": 1.5,
+      "line_style": "dotted",
+      "line_width": 0.5,
+      "flow": 1,
+      "stagger": 0.37,
+      "markers": false,
+      "hub_rings": true,
+      "labels": true
+    },
+    "cities": {
+      "enable": true,
+      "hub": true,
+      "halo": true,
+      "dots": true,
+      "size": 10,
+      "opacity": 0.9,
+      "case": "upper",
+      "animation": "arrive",
+      "speed": 1
+    },
+    "scenes": {
+      "sweep": true,
+      "react": true,
+      "strength": 1,
+      "zoom": 2,
+      "focus": "London, New York, Los Angeles"
+    }
+  },
+  "platform": {
+    "preview": true,
+    "data_file": "gcip-preview.json",
+    "name": "GCIP",
+    "logo": "",
+    "base_url": "",
+    "login_path": "/login",
+    "return_param": "next",
+    "colors": {
+      "very_low": "#2a7462",
+      "low": "#38a889",
+      "moderate": "#e3c066",
+      "high": "#dc7a33",
+      "critical": "#bf2f57"
+    },
+    "colors_light": {
+      "very_low": "#5fb89c",
+      "low": "#319b7d",
+      "moderate": "#d9a032",
+      "high": "#c9551f",
+      "critical": "#7f1838"
+    }
+  },
+  "logo_fx": {
+    "size": 0.4,
+    "offset_x": 0.22,
+    "offset_y": 0.02,
+    "mobile_size": 0.82,
+    "mobile_offset_y": 0.3,
+    "spacing": 6,
+    "hex": true,
+    "dot_size": 1.3,
+    "dot_opacity": 0.55,
+    "outline_opacity": 0.95,
+    "two_tone": false,
+    "dot_shape": "circle",
+    "fill": true,
+    "outline": "contour",
+    "outline_spacing": 0.8,
+    "outline_size": 0.9,
+    "links": "constellation",
+    "link_share": 0.4,
+    "link_distance": 1.6,
+    "link_opacity": 0.14,
+    "link_width": 0.6,
+    "dust": 77,
+    "dust_speed": 1,
+    "dust_opacity": 0.45,
+    "dust_links": true,
+    "dust_link_distance": 130,
+    "sweep": true,
+    "sweep_every": 7,
+    "sweep_width": 40,
+    "sweep_strength": 0.9,
+    "drift": 2.6,
+    "drift_speed": 2.9,
+    "intro": "assemble",
+    "intro_duration": 2.4,
+    "mouse": "attract",
+    "mouse_radius": 140,
+    "mouse_strength": 0.7,
+    "grab_lines": 12,
+    "mouse_links": 0.6,
+    "follow_accent": true,
+    "dot_color": "#c8a96e",
+    "outline_color": "#e9d6ab"
+  },
+  "emblem": {
+    "style": "radar",
+    "rings": true,
+    "radar_sweep": true,
+    "size": 0.6,
+    "detail": 0.55,
+    "dust": 50
+  },
+  "skyline": {
+    "band": true,
+    "band_height": 320,
+    "height": 0.5,
+    "scale": 1,
+    "offset_x": 0,
+    "spacing": 4.5,
+    "dot_size": 1,
+    "dot_opacity": 0.5,
+    "outline_opacity": 0.9,
+    "windows": true,
+    "window_share": 0.55,
+    "window_opacity": 0.95,
+    "twinkle_speed": 0.35,
+    "beacons": true,
+    "beacon_color": "#ff5a4f",
+    "clock": true,
+    "reflection": true,
+    "water": 0.3,
+    "reflection_opacity": 0.35,
+    "waves": 1,
+    "links": "constellation",
+    "link_share": 0.35,
+    "link_distance": 1.5,
+    "link_opacity": 0.12,
+    "link_width": 0.6,
+    "drift": 0.5,
+    "drift_speed": 0.8,
+    "intro": "rise",
+    "intro_duration": 2.4,
+    "mouse": "repulse",
+    "mouse_radius": 110,
+    "mouse_strength": 0.6,
+    "mouse_links": 0.55,
+    "hover_building": true,
+    "building_label": true,
+    "follow_accent": true,
+    "dot_color": "#c8a96e",
+    "outline_color": "#e9d6ab",
+    "window_color": "#ffd27a"
+  },
+  "particles": {
+    "number": {
+      "value": 60,
+      "density": {
+        "enable": true,
+        "value_area": 1200
+      }
+    },
+    "color": {
+      "value": "#c8a96e"
+    },
+    "shape": {
+      "type": "circle",
+      "stroke": {
+        "width": 0,
+        "color": "#000000"
+      },
+      "polygon": {
+        "nb_sides": 6
+      },
+      "image": {
+        "src": "",
+        "width": 100,
+        "height": 100
+      }
+    },
+    "opacity": {
+      "value": 0.5,
+      "random": true,
+      "anim": {
+        "enable": true,
+        "speed": 0.5,
+        "opacity_min": 0.12,
+        "sync": false
+      }
+    },
+    "size": {
+      "value": 1.5,
+      "random": true,
+      "anim": {
+        "enable": false,
+        "speed": 20,
+        "size_min": 0.5,
+        "sync": false
+      }
+    },
+    "line_linked": {
+      "enable": false,
+      "distance": 165,
+      "color": "#c8a96e",
+      "opacity": 0.16,
+      "width": 1
+    },
+    "move": {
+      "enable": false,
+      "speed": 0.6,
+      "direction": "none",
+      "random": false,
+      "straight": false,
+      "out_mode": "out",
+      "bounce": false,
+      "attract": {
+        "enable": false,
+        "rotateX": 600,
+        "rotateY": 1200
+      }
+    }
+  },
+  "interactivity": {
+    "detect_on": "window",
+    "events": {
+      "onhover": {
+        "enable": false,
+        "mode": "grab"
+      },
+      "onclick": {
+        "enable": false,
+        "mode": "repulse"
+      },
+      "resize": true
+    },
+    "modes": {
+      "grab": {
+        "distance": 190,
+        "line_linked": {
+          "opacity": 0.45
+        }
+      },
+      "bubble": {
+        "distance": 200,
+        "size": 5,
+        "duration": 2,
+        "opacity": 1,
+        "speed": 3
+      },
+      "repulse": {
+        "distance": 140,
+        "duration": 0.4
+      },
+      "push": {
+        "particles_nb": 3
+      },
+      "remove": {
+        "particles_nb": 2
+      }
+    }
+  },
+  "retina_detect": true,
+  "network": {
+    "form": "lines",
+    "fill_opacity": 0.04,
+    "curve": 0.3,
+    "neighbors": 3,
+    "dash": 6,
+    "electric": {
+      "enable": false,
+      "intensity": 1,
+      "style": "pulses",
+      "color": "#e9d6ab",
+      "count": 4,
+      "speed": 120,
+      "size": 2,
+      "trail": 16
+    }
+  },
+  "content": {
+    "en": {
+      "meta": {
+        "title": "Backup Concept — Security. Connected.",
+        "description": "Backup Concept connects strategic advisory, intelligence, technology and operational expertise to deliver integrated security solutions. BACKUP 360 – holistic in approach, precise in execution."
+      },
+      "ui": {
+        "copied": "copied",
+        "menu": "Menu",
+        "language": "Language",
+        "mode": "Switch light / dark",
+        "start": "Start",
+        "read_more": "Read more",
+        "read_less": "Show less"
+      },
+      "preview": {
+        "eyebrow": "{name} · Country preview",
+        "risk": "Risk class",
+        "trend": "Trend",
+        "as_of": "As of",
+        "levels": {
+          "very_low": "Very low",
+          "low": "Low",
+          "moderate": "Moderate",
+          "high": "High",
+          "critical": "Critical"
+        },
+        "trends": {
+          "improving": "Improving",
+          "stable": "Stable",
+          "stable_moderate": "Unchanged",
+          "stable_high": "Persistently high",
+          "stable_critical": "Persistently critical",
+          "deteriorating": "Deteriorating",
+          "rapidly_deteriorating": "Rapidly deteriorating"
+        },
+        "insufficient": "Insufficient data",
+        "provisional": "Provisional",
+        "provisional_note": "Draft model: results are provisional and may change.",
+        "see_more": "See more",
+        "login_note": "Sign-in to {name} required",
+        "close": "Close"
+      },
+      "brand": {
+        "name": "BACKUP CONCEPT",
+        "tagline": "CONSULTING • STRATEGY • OPERATIONS",
+        "logo": "monogram",
+        "logo_src": ""
+      },
+      "nav": [
+        {
+          "label": "Backup Concept",
+          "href": "#about"
+        },
+        {
+          "label": "Backup 360",
+          "href": "#backup360"
+        },
+        {
+          "label": "Consulting Group",
+          "href": "#consulting"
+        },
+        {
+          "label": "Operations",
+          "href": "#operations"
+        },
+        {
+          "label": "Sentinel",
+          "href": "#sentinel"
+        },
+        {
+          "label": "What The Hack!",
+          "href": "#game"
+        },
+        {
+          "label": "Experience",
+          "href": "#references"
+        },
+        {
+          "label": "Contact",
+          "href": "#contact"
+        }
+      ],
+      "nav_cta": {
+        "label": "Confidential enquiry",
+        "href": "#contact"
+      },
+      "nav_login": {
+        "label": "{name} login"
+      },
+      "hero": {
+        "status": "Düsseldorf · internationally connected · since 2005",
+        "eyebrow": "SECURITY. CONNECTED.",
+        "title": "360° Security.",
+        "title_accent": "Global Perspective.",
+        "text": "We connect strategic advisory, intelligence, technology and operational expertise to deliver integrated security solutions. Holistic in approach. Precise in execution. International in perspective.",
+        "cta_primary": {
+          "label": "Discover BACKUP 360",
+          "href": "#backup360"
+        },
+        "cta_secondary": {
+          "label": "Make a confidential enquiry",
+          "href": "#contact"
+        }
+      },
+      "stats": {
+        "items": [
+          {
+            "value": "2005",
+            "suffix": "",
+            "label": "Experience since",
+            "animate": "no"
+          },
+          {
+            "value": "360",
+            "suffix": "°",
+            "label": "Security perspective",
+            "animate": "yes"
+          },
+          {
+            "value": "2",
+            "suffix": "",
+            "label": "Core divisions: Consulting & Operations",
+            "animate": "yes"
+          },
+          {
+            "value": "Global",
+            "suffix": "",
+            "label": "International perspective",
+            "animate": "no"
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "OUR CAPABILITIES",
+        "title": "Security is a system.",
+        "text": "We do not treat security as a standalone service. SYSTEM 360° connects different perspectives and capabilities – from assessment and planning to operational execution.",
+        "items": [
+          {
+            "icon": "person-shield",
+            "tag": "01 / People & Protection",
+            "title": "People & physical security",
+            "text": "Protection for people, sites and events – planned around risk and tailored to each operating environment.",
+            "link": "Learn more",
+            "href": "#contact"
+          },
+          {
+            "icon": "building",
+            "tag": "02 / Assets & Infrastructure",
+            "title": "Sites & infrastructure",
+            "text": "Security concepts for buildings, facilities and critical operations, connecting protective measures with clear processes and responsibilities.",
+            "link": "Learn more",
+            "href": "#contact"
+          },
+          {
+            "icon": "stage",
+            "tag": "03 / Intelligence",
+            "title": "Intelligence & situational awareness",
+            "text": "Identify and assess relevant information, turning it into a sound basis for decision-making.",
+            "link": "Learn more",
+            "href": "#contact"
+          },
+          {
+            "icon": "compass",
+            "tag": "04 / Strategy & Risk",
+            "title": "Strategy & risk management",
+            "text": "Understand risks and dependencies. Translate them into clear priorities and actionable security concepts.",
+            "link": "Learn more",
+            "href": "#contact"
+          },
+          {
+            "icon": "alert",
+            "tag": "05 / Resilience",
+            "title": "Crisis management & resilience",
+            "text": "Prepare organisations for exceptional situations and strengthen their ability to act – before, during and after a crisis.",
+            "link": "Learn more",
+            "href": "#contact"
+          },
+          {
+            "icon": "graduation",
+            "tag": "06 / People & Awareness",
+            "title": "Awareness & behaviour",
+            "text": "Strengthen security awareness and address human factors – including Serious Business Gaming by SBG.",
+            "link": "Learn more",
+            "href": "#contact"
+          }
+        ]
+      },
+      "approach": {
+        "eyebrow": "OUR MINDSET",
+        "title": "We see the bigger picture.",
+        "text": "Since 2005, we have combined experience with new perspectives on security. We identify connections, assess risks and develop solutions that bring strategic foresight together with operational practicality.",
+        "image": "",
+        "badge_value": "2005",
+        "badge_label": "Experience since",
+        "items": [
+          {
+            "title": "Discretion",
+            "text": "Trust built through responsible conduct."
+          },
+          {
+            "title": "Precision",
+            "text": "Clear concepts. Considered execution."
+          },
+          {
+            "title": "Perspective",
+            "text": "See the connections. Act with foresight."
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "FROM INSIGHT TO ACTION",
+        "title": "Understand. Connect. Act.",
+        "items": [
+          {
+            "title": "Understand",
+            "text": "We assess requirements, context and risks – building a clear situational picture."
+          },
+          {
+            "title": "Connect",
+            "text": "We bring information, people and capabilities together in a coherent approach."
+          },
+          {
+            "title": "Act",
+            "text": "We translate strategy into practical measures and operational solutions."
+          },
+          {
+            "title": "Evolve",
+            "text": "We review experience and continuously improve measures and processes."
+          }
+        ]
+      },
+      "group": {
+        "eyebrow": "OUR STRUCTURE",
+        "title": "Strategy meets execution.",
+        "text": "Backup Concept brings advisory and operational capabilities together, connecting strategic planning with the demands of real-world environments.",
+        "items": [
+          {
+            "icon": "briefcase",
+            "tag": "01 / Consulting",
+            "title": "Backup Consulting Group",
+            "text": "Strategic advisory, risk assessments and security concepts – focused on context, priorities and practical implementation."
+          },
+          {
+            "icon": "globe",
+            "tag": "02 / Operations",
+            "title": "Backup Operations",
+            "text": "Specialised operational support and international assignments – tailored to the situation, task and local operating environment."
+          }
+        ]
+      },
+      "references": {
+        "eyebrow": "SELECTED EXPERIENCE",
+        "title": "Trust is built in action.",
+        "text": "Experience across demanding projects and a range of operating environments. A selection of our work and references.",
+        "items": [
+          {
+            "tag": "01 / TV & Entertainment",
+            "title": "TV productions & live shows",
+            "text": "Support for productions, performers and live formats – from studio environments to large-scale public events.",
+            "chips": "BRAINPOOL, TV total, Schlag den Raab, WOK WM, Schlag den Star, heute show"
+          },
+          {
+            "tag": "02 / Personalities",
+            "title": "Artist & close protection",
+            "text": "Discreet, project-based protection and support for personalities in entertainment, film and music.",
+            "chips": "Stefan Raab, Mario Barth, Oliver Pocher, Cindy aus Marzahn, Elyas M’Barek, Carolin Kebekus, Bülent Ceylan, Will Smith, Dwayne Johnson, Jared Leto"
+          },
+          {
+            "tag": "03 / Premieres & Events",
+            "title": "Premieres, promotions & major events",
+            "text": "Security support for premieres, press events, promotional tours and international productions.",
+            "chips": "Film premieres, Cinema tours, Press conferences, Live tours, TV productions"
+          },
+          {
+            "tag": "04 / Long-term",
+            "title": "Long-term site & production security",
+            "text": "Ongoing security services for production sites, event venues and international project environments.",
+            "chips": "Cape Cross, Kameha Grand Bonn, PWT projects worldwide, Brainpool, ZDF heute show"
+          }
+        ],
+        "note": "The names and projects listed are based on publicly published company reference information. Their inclusion does not imply a current engagement or endorsement by the individuals or organisations named."
+      },
+      "contact": {
+        "eyebrow": "LET'S CONNECT",
+        "title": "Security starts with a conversation.",
+        "text": "Talk to us about your requirements. Your enquiry will be handled discreetly as we identify the perspectives and capabilities that should come together.",
+        "cta": {
+          "label": "Start a conversation",
+          "href": "#contact"
+        },
+        "company": "backup concept",
+        "address": "Waagenstraße 20\n40229 Düsseldorf · Germany",
+        "phone": "+49 (0) 211 171 58 515",
+        "phone_href": "",
+        "email": "info@backup-concept.de",
+        "email_href": ""
+      },
+      "footer": {
+        "text": "© 2026 backup concept. All rights reserved.",
+        "links": [
+          {
+            "label": "Legal notice",
+            "href": "#"
+          },
+          {
+            "label": "Privacy policy",
+            "href": "#"
+          },
+          {
+            "label": "Back to top",
+            "href": "#hero"
+          }
+        ]
+      },
+      "game": {
+        "eyebrow": "WHAT THE HACK! · SBG",
+        "title": "Don’t just learn security. Experience it.",
+        "text": "Security starts in the mind. And learning starts with experience. How well do we recognise risks when we actually face them?",
+        "team": "Your team",
+        "hacker": "Hacker",
+        "next": "Next",
+        "again": "Play again",
+        "won": "Threat identified. Good decision.",
+        "lost": "The threat went unnoticed. Learn from the situation and try again.",
+        "questions": [
+          {
+            "q": "Your boss emails an urgent request for gift cards. What do you do?",
+            "a": "Buy them right away",
+            "b": "Check back through a known channel",
+            "right": "b",
+            "why": "Time pressure and unusual requests are typical signs of fraud."
+          },
+          {
+            "q": "You find a USB stick in the car park. What do you do?",
+            "a": "Hand it to IT",
+            "b": "Plug it in and look",
+            "right": "a",
+            "why": "An unknown stick can start malware the moment you plug it in."
+          },
+          {
+            "q": "Someone without a badge asks you to hold the door.",
+            "a": "Hold it, their hands are full",
+            "b": "Walk them to reception",
+            "right": "b",
+            "why": "Following someone in without a badge is one of the easiest ways into a building."
+          },
+          {
+            "q": "\"IT support\" calls and asks for your password.",
+            "a": "Hang up and call IT yourself",
+            "b": "Say it, it is IT after all",
+            "right": "a",
+            "why": "Real support never asks for your password."
+          }
+        ],
+        "href": "https://sbg-gaming.com/en/demo",
+        "cta": "Discover WHAT THE HACK!",
+        "qr_title": "Experience it interactively",
+        "qr_text": "Scan the code and launch the demo directly in your browser.",
+        "more": "With Serious Business Gaming, we make complex security topics tangible through play. Instead of classic training, we rely on interactive scenarios, surprising challenges and decisions that have an effect.\n\nWHAT THE HACK! takes cybersecurity and human behaviour to a new level. Playful, surprising and with a lasting learning effect.\n\nOur goal is to raise awareness, strengthen people’s ability to act and create a security culture that is actually lived."
+      },
+      "gcip": {
+        "eyebrow": "OUR PLATFORM",
+        "title": "The world at a glance.",
+        "text": "GCIP, the Global Country Intelligence Platform, brings risk scores, early warnings, news and AI situation reports with numbered sources for more than 190 countries into one picture.",
+        "video": {
+          "mp4": "",
+          "webm": "",
+          "poster": ""
+        }
+      },
+      "about": {
+        "eyebrow": "BACKUP CONCEPT · SINCE 2005",
+        "title": "Security as a strategic whole.",
+        "text": "Since 2005, Backup Concept has stood for the development and operational delivery of holistic security solutions, in Germany and internationally.",
+        "more": "We see security as a strategic task as a whole. We bring different capabilities together and combine sound advice, strategic planning and consistent operational execution into one holistic approach.\n\nOur work is based on our own standards and an integrated corporate security structure that takes company-specific requirements as well as local and cultural conditions into account."
+      },
+      "backup360": {
+        "eyebrow": "BACKUP 360",
+        "title": "We see the bigger picture.",
+        "text": "BACKUP 360 stands for a holistic approach to information and analysis that looks at companies, organisations and their environment as a whole.",
+        "more": "Through targeted information gathering, thorough research and the systematic analysis of relevant developments, we build a comprehensive understanding of possible influencing factors, risks and threat situations.\n\nWe take company-specific as well as social, economic and geopolitical contexts into account, so that potential threats are recognised early and decisions rest on a sound basis.\n\nFor international business areas and projects, we also consider country-specific, cultural and social conditions as well as local structures and frameworks."
+      },
+      "consulting": {
+        "eyebrow": "BACKUP CONSULTING GROUP",
+        "title": "Creating the structures for comprehensive corporate security.",
+        "text": "Backup Consulting Group supports companies in building, developing and strategically aligning holistic corporate security structures.",
+        "more": "We combine classic security organisation with the demands of modern corporate management. This includes corporate governance, compliance and regulatory requirements as well as risk and process management, internal control systems, and quality and management systems.\n\nWe develop overarching security strategies, organisational structures, policies, rules and binding processes, and integrate legal, regulatory and business requirements into one consistent overall system.\n\nOur aim is to anchor corporate security holistically in the organisation and to create structures that ensure transparency, accountability and lasting resilience."
+      },
+      "operations": {
+        "eyebrow": "BACKUP OPERATIONS",
+        "title": "Strategy meets execution.",
+        "text": "We turn strategic concepts into coordinated operational structures and measures, combining planning, organisation and operational expertise with the targeted use of state-of-the-art technology and intelligent systems.",
+        "more": "Our experience enables us to deliver complex security solutions in Germany and internationally – including under demanding conditions and in challenging operating environments.\n\nWe take local conditions, changing security situations and infrastructural particularities into account, so that we remain able to act even under difficult conditions."
+      },
+      "sentinel": {
+        "eyebrow": "BACKUP SENTINEL",
+        "title": "The digital dimension.",
+        "text": "Sentinel is a software solution initiated by us for digital information gathering and the early detection of potential risks and threat situations.",
+        "more": "The system enables targeted research and analysis of publicly accessible digital sources as well as relevant areas of the deep and dark web. Social networks and other digital platforms are also included in the information gathering.\n\nBy systematically evaluating relevant information and digital developments, indications of potential threats, anomalies and security-relevant connections can be detected and assessed early.\n\nBACKUP SENTINEL adds a digital dimension to our analytical capabilities and provides additional insight for prevention, security planning and operational decisions."
+      }
+    },
+    "de": {
+      "meta": {
+        "title": "Backup Concept — Security. Connected.",
+        "description": "Backup Concept verbindet strategische Beratung, Intelligence, Technologie und operative Kompetenz zu integrierten Sicherheitslösungen. BACKUP 360 – ganzheitlich gedacht, präzise umgesetzt."
+      },
+      "ui": {
+        "copied": "kopiert",
+        "menu": "Menü",
+        "language": "Sprache",
+        "mode": "Hell / Dunkel umschalten",
+        "start": "Start",
+        "read_more": "Weiterlesen",
+        "read_less": "Weniger anzeigen"
+      },
+      "preview": {
+        "eyebrow": "{name} · Länder-Vorschau",
+        "risk": "Risikoklasse",
+        "trend": "Trend",
+        "as_of": "Stand",
+        "levels": {
+          "very_low": "Sehr niedrig",
+          "low": "Niedrig",
+          "moderate": "Mittel",
+          "high": "Hoch",
+          "critical": "Kritisch"
+        },
+        "trends": {
+          "improving": "Verbessert sich",
+          "stable": "Stabil",
+          "stable_moderate": "Unverändert",
+          "stable_high": "Anhaltend hoch",
+          "stable_critical": "Anhaltend kritisch",
+          "deteriorating": "Verschlechtert sich",
+          "rapidly_deteriorating": "Verschlechtert sich stark"
+        },
+        "insufficient": "Unzureichende Daten",
+        "provisional": "Vorläufig",
+        "provisional_note": "Entwurfsmodell: Die Ergebnisse sind vorläufig und können sich ändern.",
+        "see_more": "Mehr ansehen",
+        "login_note": "Anmeldung bei {name} erforderlich",
+        "close": "Schließen"
+      },
+      "brand": {
+        "name": "BACKUP CONCEPT",
+        "tagline": "CONSULTING • STRATEGY • OPERATIONS",
+        "logo": "monogram",
+        "logo_src": ""
+      },
+      "nav": [
+        {
+          "label": "Backup Concept",
+          "href": "#about"
+        },
+        {
+          "label": "Backup 360",
+          "href": "#backup360"
+        },
+        {
+          "label": "Consulting Group",
+          "href": "#consulting"
+        },
+        {
+          "label": "Operations",
+          "href": "#operations"
+        },
+        {
+          "label": "Sentinel",
+          "href": "#sentinel"
+        },
+        {
+          "label": "What The Hack!",
+          "href": "#game"
+        },
+        {
+          "label": "Erfahrung",
+          "href": "#references"
+        },
+        {
+          "label": "Kontakt",
+          "href": "#contact"
+        }
+      ],
+      "nav_cta": {
+        "label": "Vertraulich anfragen",
+        "href": "#contact"
+      },
+      "nav_login": {
+        "label": "{name}-Login"
+      },
+      "hero": {
+        "status": "Düsseldorf · international vernetzt · seit 2005",
+        "eyebrow": "SECURITY. CONNECTED.",
+        "title": "360° Sicherheit.",
+        "title_accent": "Globale Perspektive.",
+        "text": "Wir verbinden strategische Beratung, Intelligence, Technologie und operative Kompetenz zu integrierten Sicherheitslösungen. Ganzheitlich gedacht. Präzise umgesetzt. International ausgerichtet.",
+        "cta_primary": {
+          "label": "BACKUP 360 entdecken",
+          "href": "#backup360"
+        },
+        "cta_secondary": {
+          "label": "Vertraulich anfragen",
+          "href": "#contact"
+        }
+      },
+      "stats": {
+        "items": [
+          {
+            "value": "2005",
+            "suffix": "",
+            "label": "Erfahrung seit",
+            "animate": "no"
+          },
+          {
+            "value": "360",
+            "suffix": "°",
+            "label": "Sicherheitsperspektive",
+            "animate": "yes"
+          },
+          {
+            "value": "2",
+            "suffix": "",
+            "label": "Kompetenzbereiche: Consulting & Operations",
+            "animate": "yes"
+          },
+          {
+            "value": "Global",
+            "suffix": "",
+            "label": "Internationale Perspektive",
+            "animate": "no"
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "OUR CAPABILITIES",
+        "title": "Security is a system.",
+        "text": "Wir betrachten Sicherheit nicht als Einzelleistung. SYSTEM 360° verbindet unterschiedliche Perspektiven und Kompetenzen – von der Analyse über die Planung bis zur operativen Umsetzung.",
+        "items": [
+          {
+            "icon": "person-shield",
+            "tag": "01 / People & Protection",
+            "title": "Menschen & physische Sicherheit",
+            "text": "Schutz von Menschen, Standorten und Veranstaltungen – risikobasiert geplant und auf die jeweilige Situation abgestimmt.",
+            "link": "Mehr erfahren",
+            "href": "#contact"
+          },
+          {
+            "icon": "building",
+            "tag": "02 / Assets & Infrastructure",
+            "title": "Standorte & Infrastruktur",
+            "text": "Sicherheitskonzepte für Gebäude, Anlagen und kritische Abläufe. Wir verbinden Schutzmaßnahmen mit klaren Prozessen und Verantwortlichkeiten.",
+            "link": "Mehr erfahren",
+            "href": "#contact"
+          },
+          {
+            "icon": "stage",
+            "tag": "03 / Intelligence",
+            "title": "Intelligence & Lagebild",
+            "text": "Relevante Informationen erkennen, einordnen und zu einer belastbaren Entscheidungsgrundlage verdichten.",
+            "link": "Mehr erfahren",
+            "href": "#contact"
+          },
+          {
+            "icon": "compass",
+            "tag": "04 / Strategy & Risk",
+            "title": "Strategie & Risikomanagement",
+            "text": "Risiken und Abhängigkeiten verstehen. Daraus entstehen klare Prioritäten und umsetzbare Sicherheitskonzepte.",
+            "link": "Mehr erfahren",
+            "href": "#contact"
+          },
+          {
+            "icon": "alert",
+            "tag": "05 / Resilience",
+            "title": "Krisenmanagement & Resilienz",
+            "text": "Organisationen auf Ausnahmesituationen vorbereiten und ihre Handlungsfähigkeit stärken – vor, während und nach einer Krise.",
+            "link": "Mehr erfahren",
+            "href": "#contact"
+          },
+          {
+            "icon": "graduation",
+            "tag": "06 / People & Awareness",
+            "title": "Awareness & Verhalten",
+            "text": "Sicherheitsbewusstsein stärken und menschliche Faktoren einbeziehen – unter anderem mit Serious Business Gaming von SBG.",
+            "link": "Mehr erfahren",
+            "href": "#contact"
+          }
+        ]
+      },
+      "approach": {
+        "eyebrow": "OUR MINDSET",
+        "title": "We see the bigger picture.",
+        "text": "Seit 2005 verbinden wir Erfahrung mit neuen Perspektiven auf Sicherheit. Wir erkennen Zusammenhänge, ordnen Risiken ein und entwickeln Lösungen, die strategische Weitsicht mit operativer Umsetzbarkeit verbinden.",
+        "image": "",
+        "badge_value": "2005",
+        "badge_label": "Erfahrung seit",
+        "items": [
+          {
+            "title": "Diskretion",
+            "text": "Vertrauen durch verantwortungsvolles Handeln."
+          },
+          {
+            "title": "Präzision",
+            "text": "Klare Konzepte. Durchdachte Umsetzung."
+          },
+          {
+            "title": "Perspektive",
+            "text": "Zusammenhänge erkennen. Vorausschauend handeln."
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "FROM INSIGHT TO ACTION",
+        "title": "Understand. Connect. Act.",
+        "items": [
+          {
+            "title": "Verstehen",
+            "text": "Wir analysieren Anforderungen, Umfeld und Risiken – und schaffen ein klares Lagebild."
+          },
+          {
+            "title": "Verbinden",
+            "text": "Wir führen Informationen, Menschen und Kompetenzen zu einem tragfähigen Konzept zusammen."
+          },
+          {
+            "title": "Umsetzen",
+            "text": "Wir überführen Strategie in konkrete Maßnahmen und operative Lösungen."
+          },
+          {
+            "title": "Weiterentwickeln",
+            "text": "Wir werten Erfahrungen aus und entwickeln Maßnahmen und Prozesse kontinuierlich weiter."
+          }
+        ]
+      },
+      "group": {
+        "eyebrow": "OUR STRUCTURE",
+        "title": "Strategy meets execution.",
+        "text": "Backup Concept verbindet Beratung und operative Kompetenz. So treffen strategische Planung und die Anforderungen realer Einsatzumgebungen aufeinander.",
+        "items": [
+          {
+            "icon": "briefcase",
+            "tag": "01 / Consulting",
+            "title": "Backup Consulting Group",
+            "text": "Strategische Beratung, Risikoanalysen und Sicherheitskonzepte – mit Blick auf Zusammenhänge, Prioritäten und Umsetzbarkeit."
+          },
+          {
+            "icon": "globe",
+            "tag": "02 / Operations",
+            "title": "Backup Operations",
+            "text": "Spezialisierte operative Unterstützung und internationale Einsätze – abgestimmt auf Lage, Auftrag und lokale Rahmenbedingungen."
+          }
+        ]
+      },
+      "references": {
+        "eyebrow": "SELECTED EXPERIENCE",
+        "title": "Trust is built in action.",
+        "text": "Erfahrung aus anspruchsvollen Projekten und unterschiedlichen Einsatzumgebungen. Eine Auswahl unserer Tätigkeitsfelder und Referenzen.",
+        "items": [
+          {
+            "tag": "01 / TV & Entertainment",
+            "title": "TV-Produktionen & Live-Shows",
+            "text": "Begleitung von Produktionen, Künstlern und Live-Formaten – von Studioumgebungen bis zu Veranstaltungen mit großem Publikum.",
+            "chips": "BRAINPOOL, TV total, Schlag den Raab, WOK WM, Schlag den Star, heute show"
+          },
+          {
+            "tag": "02 / Personalities",
+            "title": "Künstler- & Personenschutz",
+            "text": "Diskrete, projektbezogene Schutz- und Betreuungsleistungen für Persönlichkeiten aus Unterhaltung, Film und Musik.",
+            "chips": "Stefan Raab, Mario Barth, Oliver Pocher, Cindy aus Marzahn, Elyas M’Barek, Carolin Kebekus, Bülent Ceylan, Will Smith, Dwayne Johnson, Jared Leto"
+          },
+          {
+            "tag": "03 / Premieres & Events",
+            "title": "Premieren, Promotion & Großevents",
+            "text": "Sicherheitsbegleitung bei Premieren, Presseformaten, Promotion-Touren und internationalen Produktionen.",
+            "chips": "Filmpremieren, Kinotouren, Pressekonferenzen, Live-Tourneen, TV-Produktionen"
+          },
+          {
+            "tag": "04 / Long-term",
+            "title": "Langfristige Objekt- & Produktionssicherheit",
+            "text": "Kontinuierliche Sicherheitsleistungen für Produktionsstandorte, Veranstaltungsorte und internationale Projektumgebungen.",
+            "chips": "Cape Cross, Kameha Grand Bonn, PWT Projekte weltweit, Brainpool, ZDF heute show"
+          }
+        ],
+        "note": "Die genannten Namen und Projekte beziehen sich auf veröffentlichte Referenzangaben des Unternehmens. Die Nennung stellt keine Aussage über eine aktuelle Zusammenarbeit oder eine Empfehlung durch die genannten Personen bzw. Organisationen dar."
+      },
+      "contact": {
+        "eyebrow": "LET'S CONNECT",
+        "title": "Security starts with a conversation.",
+        "text": "Sprechen Sie mit uns über Ihre Anforderungen. Wir behandeln Ihre Anfrage diskret und klären gemeinsam, welche Perspektiven und Kompetenzen sinnvoll zusammenwirken.",
+        "cta": {
+          "label": "Gespräch anfragen",
+          "href": "#contact"
+        },
+        "company": "backup concept",
+        "address": "Waagenstraße 20\n40229 Düsseldorf · Deutschland",
+        "phone": "+49 (0) 211 171 58 515",
+        "phone_href": "",
+        "email": "info@backup-concept.de",
+        "email_href": ""
+      },
+      "footer": {
+        "text": "© 2026 backup concept. Alle Rechte vorbehalten.",
+        "links": [
+          {
+            "label": "Impressum",
+            "href": "#"
+          },
+          {
+            "label": "Datenschutz",
+            "href": "#"
+          },
+          {
+            "label": "Nach oben",
+            "href": "#hero"
+          }
+        ]
+      },
+      "game": {
+        "eyebrow": "WHAT THE HACK! · SBG",
+        "title": "Don’t just learn security. Experience it.",
+        "text": "Sicherheit beginnt im Kopf. Und Lernen beginnt mit Erleben. Wie gut erkennen wir Risiken, wenn sie uns tatsächlich begegnen?",
+        "team": "Ihr Team",
+        "hacker": "Hacker",
+        "next": "Weiter",
+        "again": "Noch einmal",
+        "won": "Angriff erkannt. Gut entschieden.",
+        "lost": "Der Angriff wurde nicht erkannt. Lernen Sie aus der Situation und versuchen Sie es erneut.",
+        "questions": [
+          {
+            "q": "Die Chefin bittet per E-Mail dringend um Gutscheinkarten. Was tun Sie?",
+            "a": "Sofort besorgen",
+            "b": "Über einen bekannten Weg nachfragen",
+            "right": "b",
+            "why": "Zeitdruck und ungewöhnliche Wünsche sind typische Zeichen für Betrug."
+          },
+          {
+            "q": "Auf dem Parkplatz liegt ein USB-Stick. Was tun Sie?",
+            "a": "Bei der IT abgeben",
+            "b": "Anschließen und nachsehen",
+            "right": "a",
+            "why": "Ein fremder Stick kann schon beim Einstecken Schadsoftware starten."
+          },
+          {
+            "q": "Jemand ohne Ausweis bittet Sie, die Tür aufzuhalten.",
+            "a": "Aufhalten, die Hände sind voll",
+            "b": "Zum Empfang begleiten",
+            "right": "b",
+            "why": "Zutritt ohne Ausweis ist einer der einfachsten Wege ins Gebäude."
+          },
+          {
+            "q": "Der „IT-Support“ ruft an und fragt nach Ihrem Passwort.",
+            "a": "Auflegen und die IT selbst anrufen",
+            "b": "Nennen, es ist ja die IT",
+            "right": "a",
+            "why": "Echter Support fragt nie nach Ihrem Passwort."
+          }
+        ],
+        "href": "https://sbg-gaming.com/demo",
+        "cta": "WHAT THE HACK! entdecken",
+        "qr_title": "Interaktiv erleben",
+        "qr_text": "Code scannen und die Demo direkt im Browser starten.",
+        "more": "Mit Serious Business Gaming machen wir komplexe Sicherheitsthemen spielerisch erlebbar. Statt klassischer Schulungen setzen wir auf interaktive Szenarien, überraschende Herausforderungen und Entscheidungen, die Wirkung zeigen.\n\nWHAT THE HACK! bringt Cybersecurity und menschliches Verhalten auf eine neue Ebene. Spielerisch, überraschend und mit nachhaltigem Lerneffekt.\n\nUnser Ziel ist es, Menschen zu sensibilisieren, Handlungskompetenz zu stärken und eine gelebte Sicherheitskultur zu schaffen."
+      },
+      "gcip": {
+        "eyebrow": "UNSERE PLATTFORM",
+        "title": "The world at a glance.",
+        "text": "GCIP, die Global Country Intelligence Platform, bündelt Risikobewertungen, Frühwarnungen, Nachrichten und KI-Lageberichte mit nummerierten Quellen für über 190 Länder in einem Lagebild.",
+        "video": {
+          "mp4": "",
+          "webm": "",
+          "poster": ""
+        }
+      },
+      "about": {
+        "eyebrow": "BACKUP CONCEPT · SINCE 2005",
+        "title": "Security as a strategic whole.",
+        "text": "Seit 2005 steht Backup Concept für die Entwicklung und operative Umsetzung ganzheitlicher Sicherheitslösungen im nationalen und internationalen Umfeld.",
+        "more": "Wir verstehen Sicherheit als eine strategische Gesamtaufgabe. Dabei verbinden wir unterschiedliche Kompetenzen und vereinen fundierte Beratung, strategische Planung und konsequente operative Umsetzung zu einem ganzheitlichen Ansatz.\n\nUnsere Arbeit basiert auf eigenen Standards und einer integrierten Corporate-Security-Struktur, die unternehmensspezifische Anforderungen sowie lokale und kulturelle Gegebenheiten einbezieht."
+      },
+      "backup360": {
+        "eyebrow": "BACKUP 360",
+        "title": "We see the bigger picture.",
+        "text": "BACKUP 360 steht für einen ganzheitlichen Informations- und Analyseansatz, der Unternehmen, Organisationen und deren Umfeld in seiner Gesamtheit betrachtet.",
+        "more": "Durch gezielte Informationsgewinnung, fundierte Recherchen und die systematische Analyse relevanter Entwicklungen schaffen wir ein umfassendes Verständnis möglicher Einflussfaktoren, Risiken und Bedrohungslagen.\n\nDabei beziehen wir sowohl unternehmensspezifische als auch gesellschaftliche, wirtschaftliche und geopolitische Zusammenhänge ein, um potenzielle Gefährdungen frühzeitig zu erkennen und fundierte Entscheidungsgrundlagen zu schaffen.\n\nBei internationalen Geschäftsfeldern und Projekten berücksichtigen wir zusätzlich länderspezifische, kulturelle und gesellschaftliche Gegebenheiten sowie lokale Strukturen und Rahmenbedingungen."
+      },
+      "consulting": {
+        "eyebrow": "BACKUP CONSULTING GROUP",
+        "title": "Creating the structures for comprehensive corporate security.",
+        "text": "Die Backup Consulting Group unterstützt Unternehmen beim Aufbau, der Weiterentwicklung und der strategischen Ausrichtung ganzheitlicher Corporate-Security-Strukturen.",
+        "more": "Dabei verbinden wir klassische Sicherheitsorganisation mit den Anforderungen moderner Unternehmensführung. Dazu gehören Corporate Governance, Compliance und regulatorische Vorgaben ebenso wie Risiko- und Prozessmanagement, interne Kontrollsysteme sowie Qualitäts- und Managementsysteme.\n\nWir entwickeln übergreifende Sicherheitsstrategien, Organisationsstrukturen, Richtlinien, Regelwerke und verbindliche Prozesse. Dabei integrieren wir gesetzliche, regulatorische und unternehmerische Anforderungen in ein konsistentes Gesamtsystem.\n\nUnser Anspruch ist es, Corporate Security ganzheitlich in der Unternehmensorganisation zu verankern und Strukturen zu schaffen, die Transparenz, Verantwortlichkeit und nachhaltige Resilienz gewährleisten."
+      },
+      "operations": {
+        "eyebrow": "BACKUP OPERATIONS",
+        "title": "Strategy meets execution.",
+        "text": "Wir überführen strategische Konzepte in abgestimmte operative Strukturen und Maßnahmen. Dabei verbinden wir Planung, Organisation und operative Kompetenz mit dem gezielten Einsatz modernster Technologien und intelligenter Systeme.",
+        "more": "Unsere Erfahrung ermöglicht die Umsetzung komplexer Sicherheitslösungen im nationalen und internationalen Umfeld – auch unter anspruchsvollen Rahmenbedingungen und in herausfordernden Einsatzumgebungen.\n\nDabei berücksichtigen wir lokale Gegebenheiten, wechselnde Sicherheitslagen und infrastrukturelle Besonderheiten, um auch unter schwierigen Bedingungen handlungsfähig zu bleiben."
+      },
+      "sentinel": {
+        "eyebrow": "BACKUP SENTINEL",
+        "title": "The digital dimension.",
+        "text": "Sentinel ist eine von uns initiierte Softwarelösung zur digitalen Informationsgewinnung und frühzeitigen Erkennung potenzieller Risiken und Bedrohungslagen.",
+        "more": "Das System ermöglicht die gezielte Recherche und Analyse öffentlich zugänglicher digitaler Informationsquellen sowie relevanter Bereiche des Deep und Dark Web. Ergänzend werden soziale Netzwerke und weitere digitale Plattformen in die Informationsgewinnung einbezogen.\n\nDurch die systematische Auswertung relevanter Informationen und digitaler Entwicklungen können Hinweise auf potenzielle Gefährdungen, Auffälligkeiten und sicherheitsrelevante Zusammenhänge frühzeitig erkannt und bewertet werden.\n\nBACKUP SENTINEL erweitert unsere analytischen Fähigkeiten um eine digitale Dimension und schafft zusätzliche Erkenntnisse für Prävention, Sicherheitsplanung und operative Entscheidungsprozesse."
+      }
+    },
+    "tr": {
+      "meta": {
+        "title": "backup concept — Güvenlik · Koruma · Operasyon",
+        "description": "Yurt içinde ve yurt dışında stratejik güvenlik konseptleri ve operasyonel güvenlik çözümleri. 2005'ten bu yana yakın koruma, tesis güvenliği ve etkinlik güvenliği."
+      },
+      "ui": {
+        "copied": "kopyalandı",
+        "menu": "Menü",
+        "language": "Dil",
+        "mode": "Açık / koyu mod",
+        "start": "Start"
+      },
+      "brand": {
+        "name": "backup concept",
+        "tagline": "- operations -",
+        "logo": "monogram",
+        "logo_src": ""
+      },
+      "nav": [
+        {
+          "label": "Hizmetler",
+          "href": "#services"
+        },
+        {
+          "label": "GCIP",
+          "href": "#gcip"
+        },
+        {
+          "label": "Yaklaşım",
+          "href": "#approach"
+        },
+        {
+          "label": "Grup",
+          "href": "#group"
+        },
+        {
+          "label": "Referanslar",
+          "href": "#references"
+        },
+        {
+          "label": "What The Hack!",
+          "href": "#game"
+        },
+        {
+          "label": "İletişim",
+          "href": "#contact"
+        }
+      ],
+      "nav_cta": {
+        "label": "Gizli talep",
+        "href": "#contact"
+      },
+      "nav_login": {
+        "label": "{name} girişi"
+      },
+      "hero": {
+        "status": "Düsseldorf · 2005'ten beri dünya genelinde görevde",
+        "eyebrow": "Stratejik güvenlik. Operasyonel mükemmellik.",
+        "title": "Güvenlik",
+        "title_accent": "öngörüyle başlar.",
+        "text": "Stratejik güvenlik konseptleri geliştiriyor ve operasyonel önlemleri uyguluyoruz – gizlilik içinde, titizlikle ve uluslararası ölçekte.",
+        "cta_primary": {
+          "label": "Hizmetleri keşfedin",
+          "href": "#services"
+        },
+        "cta_secondary": {
+          "label": "Gizli talep",
+          "href": "#contact"
+        }
+      },
+      "stats": {
+        "items": [
+          {
+            "value": "2005",
+            "suffix": "",
+            "label": "Kuruluş",
+            "animate": "no"
+          },
+          {
+            "value": "360",
+            "suffix": "°",
+            "label": "Güvenlik perspektifi",
+            "animate": "yes"
+          },
+          {
+            "value": "2",
+            "suffix": "",
+            "label": "Alan: danışmanlık ve operasyon",
+            "animate": "yes"
+          },
+          {
+            "value": "Global",
+            "suffix": "",
+            "label": "Faaliyet alanı",
+            "animate": "no"
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "Neler yapıyoruz",
+        "title": "Koruma. Her boyutta.",
+        "text": "backup concept, derin uzmanlığı uzun yıllara dayanan saha deneyimiyle birleştirir. Hizmetlerimiz, müşterilerimizin somut gereksinimlerine, risklerine ve koşullarına göre şekillenir.",
+        "items": [
+          {
+            "icon": "person-shield",
+            "tag": "01 / Protection",
+            "title": "Yakın koruma",
+            "text": "İnsanlar ve kişisel değerler için bireysel koruma stratejileri. Fiziksel güvenlik önlemleri, dijital risklere yönelik bir bakış açısıyla birleştirilir.",
+            "link": "Daha fazla bilgi",
+            "href": "#contact"
+          },
+          {
+            "icon": "building",
+            "tag": "02 / Assets",
+            "title": "Tesis güvenliği",
+            "text": "Binalar, tesisler ve değerli kaynaklar için güvenlik konseptleri – erişim kontrolü, izleme ve uyumlu önlemlerle.",
+            "link": "Daha fazla bilgi",
+            "href": "#contact"
+          },
+          {
+            "icon": "stage",
+            "tag": "03 / Events",
+            "title": "Etkinlik güvenliği",
+            "text": "Risk analizi ve planlamadan uygulamaya kadar: etkinlikler ve prodüksiyonlar için güvenlik konseptleri.",
+            "link": "Daha fazla bilgi",
+            "href": "#contact"
+          },
+          {
+            "icon": "compass",
+            "tag": "04 / Consulting",
+            "title": "Risk analizi ve konseptler",
+            "text": "Şirketler, kuruluşlar ve kamu kurumları için net ve uygulanabilir güvenlik konseptlerine dönüşen yapılandırılmış risk ve tehdit analizleri.",
+            "link": "Daha fazla bilgi",
+            "href": "#contact"
+          },
+          {
+            "icon": "alert",
+            "tag": "05 / Crisis",
+            "title": "Acil durum ve kriz yönetimi",
+            "text": "Olağanüstü durumlar için hazırlık, planlar ve destek – böylece zaman baskısı altında da kararlar sakin bir şekilde alınır.",
+            "link": "Daha fazla bilgi",
+            "href": "#contact"
+          },
+          {
+            "icon": "graduation",
+            "tag": "06 / Training",
+            "title": "Eğitimler ve atölyeler",
+            "text": "Ekibinizde güvenlik bilincini ve kendinden emin davranışı güçlendiren uygulamaya yönelik eğitimler ve atölyeler.",
+            "link": "Daha fazla bilgi",
+            "href": "#contact"
+          }
+        ]
+      },
+      "approach": {
+        "eyebrow": "Yaklaşımımız",
+        "title": "İşimizin büyüklüğü en küçük ayrıntılarda gizlidir.",
+        "text": "2005'ten bu yana geleneksel değerleri güvenlik sektörünün yenilikleriyle birleştiriyoruz. Uluslararası faaliyet gösteren şirketlerin yeni güvenlik gereksinimlerini anlamalarına, riskleri değerlendirmelerine ve uygun önlemleri hayata geçirmelerine destek oluyoruz.",
+        "image": "",
+        "badge_value": "2005",
+        "badge_label": "Kuruluş",
+        "items": [
+          {
+            "title": "Gizlilik",
+            "text": "Sorumlu davranışla kazanılan güven."
+          },
+          {
+            "title": "Titizlik",
+            "text": "Net konseptler ve ölçülebilir kalite."
+          },
+          {
+            "title": "Müdahale",
+            "text": "Gerektiği anda etkili çözümler."
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "Nasıl çalışıyoruz",
+        "title": "İlk analizden güvenli uygulamaya.",
+        "items": [
+          {
+            "title": "Analiz",
+            "text": "Dinliyor, durumu değerlendiriyor ve gerçek riskleri belirliyoruz."
+          },
+          {
+            "title": "Konsept",
+            "text": "Net roller ve önlemler içeren, size özel bir güvenlik konsepti."
+          },
+          {
+            "title": "Uygulama",
+            "text": "Deneyimli uzmanlar tarafından gizli ve titiz uygulama."
+          },
+          {
+            "title": "Değerlendirme",
+            "text": "Her görevin ardından analiz ve sürekli iyileştirme."
+          }
+        ]
+      },
+      "group": {
+        "eyebrow": "Yapı ve uzmanlık",
+        "title": "Tek ağ. İki perspektif.",
+        "text": "Backup Grubu, güvenlik danışmanlığını ve operasyonel desteği bir araya getirir. Böylece stratejik planlamayı uluslararası operasyonların gerçekliğiyle buluşturan çözümler ortaya çıkar.",
+        "items": [
+          {
+            "icon": "briefcase",
+            "tag": "A / Consulting",
+            "title": "Backup Consulting Group",
+            "text": "Şirketler, kuruluşlar ve kamu kurumları için danışmanlık: risk analizleri, güvenlik konseptleri, acil durum ve kriz yönetimi ile eğitimler ve atölyeler."
+          },
+          {
+            "icon": "globe",
+            "tag": "B / Operations",
+            "title": "Backup Operations",
+            "text": "Duruma, göreve ve yerel koşullara göre uyarlanmış uzman operasyonel destek ve uluslararası görev olanakları."
+          }
+        ]
+      },
+      "references": {
+        "eyebrow": "Sahada deneyim",
+        "title": "Güvenilirlik sahada kendini gösterir.",
+        "text": "TV prodüksiyonları, canlı eğlence, film galaları, uluslararası tanıtım etkinlikleri ve uzun vadeli tesis güvenliğinden seçilmiş proje ve görev referansları.",
+        "items": [
+          {
+            "tag": "01 / TV & Entertainment",
+            "title": "TV prodüksiyonları ve canlı şovlar",
+            "text": "Prodüksiyonlara, sanatçılara ve canlı formatlara uzun yıllardır eşlik – stüdyo ortamlarından büyük seyircili etkinliklere kadar.",
+            "chips": "BRAINPOOL, TV total, Schlag den Raab, WOK WM, Schlag den Star, heute show"
+          },
+          {
+            "tag": "02 / Personalities",
+            "title": "Sanatçı ve yakın koruma",
+            "text": "Eğlence, film ve müzik dünyasından tanınmış kişiler için projeye özel koruma ve refakat hizmetleri.",
+            "chips": "Stefan Raab, Mario Barth, Oliver Pocher, Cindy aus Marzahn, Elyas M’Barek, Carolin Kebekus, Bülent Ceylan, Will Smith, Dwayne Johnson, Jared Leto"
+          },
+          {
+            "tag": "03 / Premieres & Events",
+            "title": "Galalar, tanıtım ve büyük etkinlikler",
+            "text": "Film galaları, basın etkinlikleri, tanıtım turları, after-party'ler ve uluslararası prodüksiyonlarda güvenlik refakati ve etkinlik desteği.",
+            "chips": "Film galaları, Sinema turları, Basın toplantıları, Canlı turneler, TV prodüksiyonları"
+          },
+          {
+            "tag": "04 / Long-term",
+            "title": "Uzun vadeli tesis ve prodüksiyon güvenliği",
+            "text": "Prodüksiyon alanları, etkinlik mekânları ve uluslararası proje ortamları için kesintisiz güvenlik hizmetleri.",
+            "chips": "Cape Cross, Kameha Grand Bonn, PWT dünya genelinde projeler, Brainpool, ZDF heute show"
+          }
+        ],
+        "note": "Belirtilen isimler ve projeler, şirketin kamuya açık referans bilgilerine dayanmaktadır. Bu isimlerin anılması, güncel bir iş birliğine ya da adı geçen kişi veya kuruluşların bir tavsiyesine işaret etmez."
+      },
+      "contact": {
+        "eyebrow": "Bir sonraki adım",
+        "title": "Güvenlik bir güven meselesidir.",
+        "text": "İhtiyaçlarınızı bizimle konuşun. Talebinizi gizlilik içinde ele alıyor ve sonraki adımları sizinle birlikte belirliyoruz.",
+        "cta": {
+          "label": "İletişime geçin",
+          "href": "#contact"
+        },
+        "company": "backup concept",
+        "address": "Waagenstraße 20\n40229 Düsseldorf · Almanya",
+        "phone": "+49 (0) 211 171 58 515",
+        "phone_href": "",
+        "email": "info@backup-concept.de",
+        "email_href": ""
+      },
+      "footer": {
+        "text": "© 2026 backup concept. Tüm hakları saklıdır.",
+        "links": [
+          {
+            "label": "Künye",
+            "href": "#"
+          },
+          {
+            "label": "Gizlilik politikası",
+            "href": "#"
+          },
+          {
+            "label": "Başa dön",
+            "href": "#hero"
+          }
+        ]
+      },
+      "game": {
+        "eyebrow": "Partner project",
+        "title": "What The Hack!",
+        "text": "Security awareness as a team game. Catch the hacker: here in four questions, or in the full demo by our partner SBG Gaming.",
+        "team": "Your team",
+        "hacker": "Hacker",
+        "next": "Next",
+        "again": "Play again",
+        "won": "Hacker caught. Well decided.",
+        "lost": "The hacker got away. The next round will be better.",
+        "questions": [
+          {
+            "q": "Your boss emails an urgent request for gift cards. What do you do?",
+            "a": "Buy them right away",
+            "b": "Check back through a known channel",
+            "right": "b",
+            "why": "Time pressure and unusual requests are typical signs of fraud."
+          },
+          {
+            "q": "You find a USB stick in the car park. What do you do?",
+            "a": "Hand it to IT",
+            "b": "Plug it in and look",
+            "right": "a",
+            "why": "An unknown stick can start malware the moment you plug it in."
+          },
+          {
+            "q": "Someone without a badge asks you to hold the door.",
+            "a": "Hold it, their hands are full",
+            "b": "Walk them to reception",
+            "right": "b",
+            "why": "Following someone in without a badge is one of the easiest ways into a building."
+          },
+          {
+            "q": "\"IT support\" calls and asks for your password.",
+            "a": "Hang up and call IT yourself",
+            "b": "Say it, it is IT after all",
+            "right": "a",
+            "why": "Real support never asks for your password."
+          }
+        ],
+        "href": "https://sbg-gaming.com/en/demo",
+        "cta": "Start the full demo",
+        "qr_title": "Play on your phone",
+        "qr_text": "Scan the code: the demo starts in the browser, no sign-up."
+      },
+      "gcip": {
+        "eyebrow": "OUR PLATFORM",
+        "title": "The world at a glance.",
+        "text": "GCIP, the Global Country Intelligence Platform, brings risk scores, early warnings, news and AI situation reports with numbered sources for more than 190 countries into one picture.",
+        "video": {
+          "mp4": "",
+          "webm": "",
+          "poster": ""
+        }
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "visible": true
+    },
+    {
+      "id": "stats",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "visible": true
+    },
+    {
+      "id": "backup360",
+      "visible": true
+    },
+    {
+      "id": "consulting",
+      "visible": true
+    },
+    {
+      "id": "operations",
+      "visible": true
+    },
+    {
+      "id": "sentinel",
+      "visible": true
+    },
+    {
+      "id": "gcip",
+      "visible": false
+    },
+    {
+      "id": "game",
+      "visible": true
+    },
+    {
+      "id": "references",
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "visible": true
+    },
+    {
+      "id": "services",
+      "visible": false
+    },
+    {
+      "id": "approach",
+      "visible": false
+    },
+    {
+      "id": "process",
+      "visible": false
+    },
+    {
+      "id": "group",
+      "visible": false
+    }
+  ],
+  "layout": {
+    "mode": "dial",
+    "positions": {},
+    "clocks_on": false,
+    "clocks": [
+      {
+        "name": "Düsseldorf",
+        "tz": "Europe/Berlin",
+        "iso": "DEU"
+      },
+      {
+        "name": "London",
+        "tz": "Europe/London",
+        "iso": "GBR"
+      },
+      {
+        "name": "New York",
+        "tz": "America/New_York",
+        "iso": "USA"
+      },
+      {
+        "name": "Dubai",
+        "tz": "Asia/Dubai",
+        "iso": "ARE"
+      },
+      {
+        "name": "Singapore",
+        "tz": "Asia/Singapore",
+        "iso": "SGP"
+      }
+    ]
+  },
+  "pages": {}
+}
