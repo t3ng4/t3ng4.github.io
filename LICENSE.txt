@@ -1,0 +1,7 @@
+Copyright (c) 2026 t3ng4. All rights reserved.
+
+The code of this website (HTML structure, CSS, JavaScript, effects and design) was made with t3ng4-cms.
+It may not be copied, changed, distributed or used for other websites, products or services without
+written permission. Third-party libraries keep their own licences.
+
+Texts, pictures and other content: Copyright (c) 2026 t3ng4. All rights reserved.
